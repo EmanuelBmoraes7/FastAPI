@@ -1,5 +1,6 @@
 from src.models.repositories.interfaces.users_repository import UsersRepositoryInterface
 from .interfaces.user_register import UserRegisterInterface
+from src.errors.types.http_bad_request_error import HttpBadRequestError
 
 class UserRegister(UserRegisterInterface):
     def __init__(self, users_repository: UsersRepositoryInterface) -> None :
@@ -16,10 +17,10 @@ class UserRegister(UserRegisterInterface):
         uf=user_data["uf"]
 
         if uf not in ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"]:
-            raise Exception("Estado invalido")
+            raise HttpBadRequestError("Estado invalido")
 
         if age < 0 or age > 120:
-            raise Exception("Idade invalida")
+            raise HttpBadRequestError("Idade invalida")
 
     async def __registry_user(self,user_data: dict) -> None:
         await self.users_repository.insert_user(user_data)

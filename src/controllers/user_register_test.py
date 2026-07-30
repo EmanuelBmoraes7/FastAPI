@@ -1,4 +1,5 @@
 import pytest
+from src.errors.types.http_bad_request_error import HttpBadRequestError
 from .user_register import UserRegister
 
 
@@ -41,7 +42,7 @@ async def test_register_user_error_uf():
         "uf":"SS"
     }
 
-    with pytest.raises(Exception) as excinfo:
+    with pytest.raises(HttpBadRequestError) as excinfo:
         await user_register.register_user(user_data)
 
     assert str(excinfo.value) == "Estado invalido"
