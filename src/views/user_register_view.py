@@ -8,6 +8,6 @@ class UserRegisterView :
 
     async def handle_register_user(self,http_request:HttpRequest) -> HttpResponse:
         user_data = http_request.body
-        response = await self.__controller.register_user(user_data)
+        response = await self.controller.register_user(user_data)
         return HttpResponse(body=response,status_code=201)
 

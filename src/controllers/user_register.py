@@ -22,7 +22,7 @@ class UserRegister(UserRegisterInterface):
             raise Exception("Idade invalida")
 
     async def __registry_user(self,user_data: dict) -> None:
-        await self.users_repository.insert_users(user_data) 
+        await self.users_repository.insert_user(user_data)
 
     def __format_response(self, user_data: dict) -> dict:
         return {

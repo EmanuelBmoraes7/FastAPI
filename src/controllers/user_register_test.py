@@ -6,7 +6,7 @@ class UserRepositoryMock:
     def __init__(self):
         self.insert_user_att = {}
 
-    async def insert_users(self,user_data:dict):
+    async def insert_user(self,user_data:dict):
         self.insert_user_att["user_data"] = user_data
 
 
