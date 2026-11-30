@@ -19,7 +19,7 @@ class UserRegister(UserRegisterInterface):
         if uf not in ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"]:
             raise HttpBadRequestError("Estado invalido")
 
-        if age < 0 or age > 120:
+        if age <= 0 or age > 120:
             raise HttpBadRequestError("Idade invalida")
 
     async def __registry_user(self,user_data: dict) -> None:
